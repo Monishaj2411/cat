@@ -713,5 +713,785 @@
     "output": "1"
    }
   ]
+ },
+ {
+  "id": "b-sum-to-n",
+  "level": 1,
+  "title": "Sum from 1 to n",
+  "topic": "loops",
+  "description": "Print 1+2+...+n.",
+  "input_format": "One integer n.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 1000000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "5",
+    "output": "15"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "input": "10",
+    "output": "55"
+   },
+   {
+    "input": "100000",
+    "output": "5000050000"
+   },
+   {
+    "input": "1000000",
+    "output": "500000500000"
+   }
+  ]
+ },
+ {
+  "id": "b-leap",
+  "level": 1,
+  "title": "Leap year",
+  "topic": "conditions",
+  "description": "Print YES if the year is a leap year, otherwise NO.",
+  "input_format": "One year.",
+  "output_format": "YES or NO.",
+  "constraints": "1 <= year <= 9999",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "2024",
+    "output": "YES"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1900",
+    "output": "NO"
+   },
+   {
+    "input": "2000",
+    "output": "YES"
+   },
+   {
+    "input": "2023",
+    "output": "NO"
+   },
+   {
+    "input": "4",
+    "output": "YES"
+   }
+  ]
+ },
+ {
+  "id": "b-count-even",
+  "level": 1,
+  "title": "Count even numbers",
+  "topic": "arrays",
+  "description": "Count the even integers.",
+  "input_format": "Line 1: n. Line 2: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 1000; -10000 <= value <= 10000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "4\n1 2 3 4",
+    "output": "2"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1\n7",
+    "output": "0"
+   },
+   {
+    "input": "3\n0 -2 -3",
+    "output": "2"
+   },
+   {
+    "input": "5\n2 4 6 8 10",
+    "output": "5"
+   }
+  ]
+ },
+ {
+  "id": "b-smallest",
+  "level": 1,
+  "title": "Smallest number",
+  "topic": "arrays",
+  "description": "Print the smallest integer.",
+  "input_format": "Line 1: n. Line 2: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 1000; -10000 <= value <= 10000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "3\n4 2 9",
+    "output": "2"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1\n5",
+    "output": "5"
+   },
+   {
+    "input": "4\n-1 -8 0 3",
+    "output": "-8"
+   },
+   {
+    "input": "3\n7 7 7",
+    "output": "7"
+   }
+  ]
+ },
+ {
+  "id": "b-table",
+  "level": 1,
+  "title": "Multiplication table",
+  "topic": "loops",
+  "description": "Print n multiplied by 1 to 10, separated by spaces.",
+  "input_format": "One integer n.",
+  "output_format": "Ten integers.",
+  "constraints": "1 <= n <= 1000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "2",
+    "output": "2 4 6 8 10 12 14 16 18 20"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1",
+    "output": "1 2 3 4 5 6 7 8 9 10"
+   },
+   {
+    "input": "7",
+    "output": "7 14 21 28 35 42 49 56 63 70"
+   },
+   {
+    "input": "1000",
+    "output": "1000 2000 3000 4000 5000 6000 7000 8000 9000 10000"
+   }
+  ]
+ },
+ {
+  "id": "b-grade",
+  "level": 1,
+  "title": "Grade a score",
+  "topic": "conditions",
+  "description": "Print A for 80 or more, B for 60 to 79, C for 40 to 59, otherwise F.",
+  "input_format": "One score.",
+  "output_format": "A, B, C or F.",
+  "constraints": "0 <= score <= 100",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "72",
+    "output": "B"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "80",
+    "output": "A"
+   },
+   {
+    "input": "40",
+    "output": "C"
+   },
+   {
+    "input": "39",
+    "output": "F"
+   },
+   {
+    "input": "100",
+    "output": "A"
+   }
+  ]
+ },
+ {
+  "id": "b-char-count",
+  "level": 1,
+  "title": "Count a letter",
+  "topic": "strings",
+  "description": "Count how often the letter appears in the word.",
+  "input_format": "A lowercase word and a letter, separated by a space.",
+  "output_format": "One integer.",
+  "constraints": "1 <= length <= 1000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "banana a",
+    "output": "3"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "apple p",
+    "output": "2"
+   },
+   {
+    "input": "sky a",
+    "output": "0"
+   },
+   {
+    "input": "aaaa a",
+    "output": "4"
+   }
+  ]
+ },
+ {
+  "id": "b-factors",
+  "level": 1,
+  "title": "Count the divisors",
+  "topic": "operators",
+  "description": "Count the positive divisors of n.",
+  "input_format": "One integer n.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 100000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "6",
+    "output": "4"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "input": "13",
+    "output": "2"
+   },
+   {
+    "input": "36",
+    "output": "9"
+   },
+   {
+    "input": "100000",
+    "output": "36"
+   }
+  ]
+ },
+ {
+  "id": "i-fibonacci",
+  "level": 2,
+  "title": "Fibonacci number",
+  "topic": "recursion",
+  "description": "Print the nth Fibonacci number, where F(0)=0 and F(1)=1.",
+  "input_format": "One integer n.",
+  "output_format": "One integer.",
+  "constraints": "0 <= n <= 80; use 64-bit",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "6",
+    "output": "8"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "0",
+    "output": "0"
+   },
+   {
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "input": "30",
+    "output": "832040"
+   },
+   {
+    "input": "80",
+    "output": "23416728348467685"
+   }
+  ]
+ },
+ {
+  "id": "i-prime",
+  "level": 2,
+  "title": "Prime check",
+  "topic": "problem solving",
+  "description": "Print YES if n is prime, otherwise NO.",
+  "input_format": "One integer n.",
+  "output_format": "YES or NO.",
+  "constraints": "1 <= n <= 10^9",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "7",
+    "output": "YES"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1",
+    "output": "NO"
+   },
+   {
+    "input": "2",
+    "output": "YES"
+   },
+   {
+    "input": "1000000007",
+    "output": "YES"
+   },
+   {
+    "input": "999950884",
+    "output": "NO"
+   }
+  ]
+ },
+ {
+  "id": "i-power",
+  "level": 2,
+  "title": "Modular power",
+  "topic": "recursion",
+  "description": "Print a^b mod 1000000007.",
+  "input_format": "Two integers a and b.",
+  "output_format": "One integer.",
+  "constraints": "1 <= a <= 10^9; 0 <= b <= 10^9",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "2 10",
+    "output": "1024"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "5 0",
+    "output": "1"
+   },
+   {
+    "input": "3 1",
+    "output": "3"
+   },
+   {
+    "input": "2 1000000000",
+    "output": "140625001"
+   }
+  ]
+ },
+ {
+  "id": "i-first-unique",
+  "level": 2,
+  "title": "First unique letter",
+  "topic": "hashing",
+  "description": "Print the zero-based index of the first letter that appears once, or -1.",
+  "input_format": "One lowercase word.",
+  "output_format": "One integer.",
+  "constraints": "1 <= length <= 100000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "swiss",
+    "output": "1"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "a",
+    "output": "0"
+   },
+   {
+    "input": "aabb",
+    "output": "-1"
+   },
+   {
+    "input": "abcab",
+    "output": "2"
+   }
+  ]
+ },
+ {
+  "id": "i-two-sum",
+  "level": 2,
+  "title": "Pair with a sum",
+  "topic": "hashing",
+  "description": "Print YES if two different positions add up to the target, otherwise NO.",
+  "input_format": "Line 1: n target. Line 2: n integers.",
+  "output_format": "YES or NO.",
+  "constraints": "2 <= n <= 100000; -10^6 <= values <= 10^6",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "4 9\n2 7 11 15",
+    "output": "YES"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "2 6\n3 3",
+    "output": "YES"
+   },
+   {
+    "input": "2 6\n3 4",
+    "output": "NO"
+   },
+   {
+    "input": "3 0\n-5 1 5",
+    "output": "YES"
+   }
+  ]
+ },
+ {
+  "id": "i-rotate",
+  "level": 2,
+  "title": "Rotate an array",
+  "topic": "arrays",
+  "description": "Rotate the array right by k places.",
+  "input_format": "Line 1: n k. Line 2: n integers.",
+  "output_format": "n integers separated by spaces.",
+  "constraints": "1 <= n <= 100000; 0 <= k <= 10^9",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "5 2\n1 2 3 4 5",
+    "output": "4 5 1 2 3"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1 9\n4",
+    "output": "4"
+   },
+   {
+    "input": "3 3\n1 2 3",
+    "output": "1 2 3"
+   },
+   {
+    "input": "4 5\n1 2 3 4",
+    "output": "4 1 2 3"
+   }
+  ]
+ },
+ {
+  "id": "i-merge",
+  "level": 2,
+  "title": "Merge sorted lists",
+  "topic": "sorting",
+  "description": "Merge two sorted lists into one sorted list.",
+  "input_format": "Line 1: n m. Line 2: n sorted integers. Line 3: m sorted integers.",
+  "output_format": "n+m integers separated by spaces.",
+  "constraints": "1 <= n, m <= 100000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "3 2\n1 4 6\n2 5",
+    "output": "1 2 4 5 6"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1 1\n2\n1",
+    "output": "1 2"
+   },
+   {
+    "input": "2 3\n1 1\n1 1 1",
+    "output": "1 1 1 1 1"
+   },
+   {
+    "input": "2 2\n-5 0\n-3 9",
+    "output": "-5 -3 0 9"
+   }
+  ]
+ },
+ {
+  "id": "i-binary",
+  "level": 2,
+  "title": "Decimal to binary",
+  "topic": "problem solving",
+  "description": "Print n in binary.",
+  "input_format": "One integer n.",
+  "output_format": "A binary number.",
+  "constraints": "0 <= n <= 10^9",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "5",
+    "output": "101"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "0",
+    "output": "0"
+   },
+   {
+    "input": "1",
+    "output": "1"
+   },
+   {
+    "input": "255",
+    "output": "11111111"
+   },
+   {
+    "input": "1000000000",
+    "output": "111011100110101100101000000000"
+   }
+  ]
+ },
+ {
+  "id": "a-coin-ways",
+  "level": 3,
+  "title": "Ways to make change",
+  "topic": "dynamic programming",
+  "description": "Count the combinations of coins that make the amount, modulo 1000000007. Order does not matter.",
+  "input_format": "Line 1: distinct coins. Line 2: amount.",
+  "output_format": "One integer.",
+  "constraints": "1 <= coin types <= 20; 1 <= coin <= 10000; 0 <= amount <= 10000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "1 2 5\n5",
+    "output": "4"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "2\n3",
+    "output": "0"
+   },
+   {
+    "input": "7\n0",
+    "output": "1"
+   },
+   {
+    "input": "1 3 4\n6",
+    "output": "4"
+   },
+   {
+    "input": "2 3 5\n100",
+    "output": "184"
+   }
+  ]
+ },
+ {
+  "id": "a-lis",
+  "level": 3,
+  "title": "Longest increasing subsequence",
+  "topic": "dynamic programming",
+  "description": "Print the length of the longest strictly increasing subsequence.",
+  "input_format": "Line 1: n. Line 2: n integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 2000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "8\n10 9 2 5 3 7 101 18",
+    "output": "4"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1\n5",
+    "output": "1"
+   },
+   {
+    "input": "4\n4 3 2 1",
+    "output": "1"
+   },
+   {
+    "input": "4\n7 7 7 7",
+    "output": "1"
+   },
+   {
+    "input": "6\n0 1 0 3 2 3",
+    "output": "4"
+   }
+  ]
+ },
+ {
+  "id": "a-dijkstra",
+  "level": 3,
+  "title": "Cheapest route",
+  "topic": "graphs",
+  "description": "Find the lowest total weight from node 1 to node n in an undirected graph, or -1.",
+  "input_format": "Line 1: n m. Next m lines: u v w.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 100000; 0 <= m <= 100000; 1 <= w <= 10000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "3 3\n1 2 4\n2 3 1\n1 3 9",
+    "output": "5"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "2 0",
+    "output": "-1"
+   },
+   {
+    "input": "1 0",
+    "output": "0"
+   },
+   {
+    "input": "4 4\n1 2 1\n2 4 5\n1 3 2\n3 4 1",
+    "output": "3"
+   }
+  ]
+ },
+ {
+  "id": "a-grid-path",
+  "level": 3,
+  "title": "Cheapest grid path",
+  "topic": "dynamic programming",
+  "description": "Move only right or down from the top left to the bottom right. Print the smallest sum of cells.",
+  "input_format": "Line 1: r c. Next r lines: c integers.",
+  "output_format": "One integer.",
+  "constraints": "1 <= r, c <= 500; 0 <= value <= 1000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "3 3\n1 3 1\n1 5 1\n4 2 1",
+    "output": "7"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1 1\n7",
+    "output": "7"
+   },
+   {
+    "input": "1 4\n1 2 3 4",
+    "output": "10"
+   },
+   {
+    "input": "2 2\n1 100\n1 1",
+    "output": "3"
+   }
+  ]
+ },
+ {
+  "id": "a-meetings",
+  "level": 3,
+  "title": "Most meetings",
+  "topic": "greedy",
+  "description": "Print the most non-overlapping meetings. One may start when another ends.",
+  "input_format": "Line 1: n. Next n lines: start end.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 100000; 0 <= start < end <= 10^9",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "3\n1 3\n2 4\n3 5",
+    "output": "2"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1\n0 1",
+    "output": "1"
+   },
+   {
+    "input": "3\n1 10\n2 3\n4 5",
+    "output": "2"
+   },
+   {
+    "input": "3\n1 2\n1 2\n1 2",
+    "output": "1"
+   }
+  ]
+ },
+ {
+  "id": "a-components",
+  "level": 3,
+  "title": "Connected groups",
+  "topic": "union find",
+  "description": "Count the connected groups in an undirected graph.",
+  "input_format": "Line 1: n m. Next m lines: u v.",
+  "output_format": "One integer.",
+  "constraints": "1 <= n <= 100000; 0 <= m <= 100000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "5 3\n1 2\n2 3\n4 5",
+    "output": "2"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1 0",
+    "output": "1"
+   },
+   {
+    "input": "4 0",
+    "output": "4"
+   },
+   {
+    "input": "3 3\n1 2\n2 3\n3 1",
+    "output": "1"
+   }
+  ]
+ },
+ {
+  "id": "a-edit-distance",
+  "level": 3,
+  "title": "Edit distance",
+  "topic": "dynamic programming",
+  "description": "Print the fewest single-letter inserts, deletes or replacements that turn the first word into the second.",
+  "input_format": "Two lowercase words separated by a space.",
+  "output_format": "One integer.",
+  "constraints": "1 <= length <= 1000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "horse ros",
+    "output": "3"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "a a",
+    "output": "0"
+   },
+   {
+    "input": "abc xyz",
+    "output": "3"
+   },
+   {
+    "input": "intention execution",
+    "output": "5"
+   }
+  ]
+ },
+ {
+  "id": "a-window-max",
+  "level": 3,
+  "title": "Sliding window maximum",
+  "topic": "deque",
+  "description": "Print the largest value in each window of k adjacent integers.",
+  "input_format": "Line 1: n k. Line 2: n integers.",
+  "output_format": "Integers separated by spaces.",
+  "constraints": "1 <= k <= n <= 100000",
+  "max_marks": 10,
+  "sample_tests": [
+   {
+    "input": "8 3\n1 3 -1 -3 5 3 6 7",
+    "output": "3 3 5 5 6 7"
+   }
+  ],
+  "hidden_tests": [
+   {
+    "input": "1 1\n4",
+    "output": "4"
+   },
+   {
+    "input": "4 4\n2 9 1 5",
+    "output": "9"
+   },
+   {
+    "input": "5 2\n5 4 3 2 1",
+    "output": "5 4 3 2"
+   }
+  ]
  }
 ]
