@@ -10,7 +10,7 @@ from ..repositories.questions import questions
 from ..repositories.submissions import submissions
 from .executor import run_hidden_tests, run_samples
 
-QUESTIONS_PER_ASSESSMENT = 2  # raise to 5 or 10 when the bank is larger
+QUESTIONS_PER_ASSESSMENT = 5  # raise to 5 or 10 when the bank is larger
 PASS_PERCENTAGE = 70
 lock = RLock()
 
