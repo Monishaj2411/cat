@@ -1,0 +1,45 @@
+import os
+from uuid import uuid4
+
+import pytest
+from dotenv import dotenv_values
+
+env = dotenv_values(".env")
+url = env.get("TEST_DATABASE_URL")
+if not url or url in (env.get("DATABASE_URL"), env.get("DIRECT_DATABASE_URL")):
+    pytest.skip("Set TEST_DATABASE_URL to a separate Neon branch.", allow_module_level=True)
+os.environ.update(DATABASE_URL=url, DIRECT_DATABASE_URL="", MOCK_EXECUTOR="true")
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.database import Base, engine  # noqa: E402
+from app.main import app  # noqa: E402
+from app.seed import seed  # noqa: E402
+
+
+def register(name):
+    client = TestClient(app)
+    body = {"username": name, "email": f"{name}@example.com", "password": "TestPass123"}
+    assert client.post("/api/auth/register", json=body).status_code == 201
+    assert client.post("/api/auth/register", json=body).status_code == 409
+    return client
+
+
+def test_assessment_flow():
+    Base.metadata.create_all(engine)
+    seed()
+    me, other = register("t" + uuid4().hex[:8]), register("t" + uuid4().hex[:8])
+    level2 = {"language": "Python", "level": 2}
+    assert me.post("/api/assessments", json=level2).status_code == 403
+    start = {"language": "Python", "level": 1}
+    a = me.post("/api/assessments", json=start).json()
+    assert me.post("/api/assessments", json=start).json()["question_ids"] == a["question_ids"]
+    assert other.get(f"/api/assessments/{a['id']}").status_code == 404
+    for qid in a["question_ids"]:
+        assert "hidden_tests" not in me.get(f"/api/questions/{qid}?language=Python").json()
+        work = {"attempt_id": a["id"], "question_id": qid, "code": "MOCK_PASS"}
+        assert me.post("/api/submissions", json=work).json()["solved"]
+    assert me.post(f"/api/assessments/{a['id']}/finish").json()["percentage"] == 100
+    assert me.post("/api/assessments", json=level2).status_code == 200
+    assert me.post("/api/assessments", json={**level2, "language": "Java"}).status_code == 403
+    assert me.get("/api/leaderboards/python").status_code == 200
