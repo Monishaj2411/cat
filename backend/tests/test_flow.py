@@ -14,6 +14,7 @@ os.environ.update(DATABASE_URL=url, DIRECT_DATABASE_URL="", MOCK_EXECUTOR="true"
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.ai.providers import AIError, get_provider  # noqa: E402
+from app.config import settings  # noqa: E402
 from app.database import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.seed import seed  # noqa: E402
@@ -65,3 +66,19 @@ def test_auth_profile_and_ai():
         get_provider()
     assert me.post("/api/auth/logout").status_code == 204
     assert me.get("/api/auth/me").status_code == 401
+
+
+def test_hint_timer_and_rate_limit(monkeypatch):
+    name = "r" + uuid4().hex[:8]
+    me = register(name)
+    start = {"language": "Java", "level": 1}
+    a = me.post("/api/assessments", json=start).json()
+    work = {"attempt_id": a["id"], "question_id": a["question_ids"][0], "code": "x"}
+    monkeypatch.setattr(settings, "llm_provider", "")
+    assert me.post("/api/submissions/hint", json=work).status_code == 503
+    monkeypatch.setattr(settings, "assessment_minutes", 0)
+    assert me.post("/api/submissions", json=work).status_code == 409
+    assert me.get(f"/api/assessments/{a['id']}").json()["finished_at"]
+    bad = {"email": f"{name}@example.com", "password": "wrong-password"}
+    codes = [me.post("/api/auth/login", json=bad).status_code for _ in range(6)]
+    assert codes == [401] * 5 + [429]

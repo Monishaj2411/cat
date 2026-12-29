@@ -25,6 +25,22 @@ function Workspace({ level, language }: { level: number; language: Language }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [hint, setHint] = useState("");
+  const [left, setLeft] = useState<number>();
+
+  useEffect(() => {
+    if (!attempt) return;
+    const end = Date.now() + attempt.seconds_left * 1000;
+    const tick = () => setLeft(Math.max(0, Math.round((end - Date.now()) / 1000)));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [attempt?.id]);
+
+  useEffect(() => {
+    if (left !== 0 || !attempt) return;
+    api.finish(attempt.id).then(() => navigate(`/results/${attempt.id}`)).catch((e: Error) => setError(e.message));
+  }, [left]);
 
   useEffect(() => {
     api.start(language, level).then(async (a) => {
@@ -47,13 +63,14 @@ function Workspace({ level, language }: { level: number; language: Language }) {
     setCode(next);
     save(`cat.draft.${attempt!.id}`, next);
   }
-  function clearOutput() { setRuns([]); setVerdict(undefined); setError(""); }
+  function clearOutput() { setHint(""); setRuns([]); setVerdict(undefined); setError(""); }
   async function act(task: () => Promise<void>) {
     clearOutput();
     setBusy(true);
     try { await task(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
   const run = () => act(async () => setRuns(await api.run(work)));
+  const askHint = () => act(async () => setHint((await api.hint(work)).hint));
   const submit = () => act(async () => {
     const result = await api.submit(work);
     setVerdict(result);
@@ -73,7 +90,12 @@ function Workspace({ level, language }: { level: number; language: Language }) {
             Question {i + 1}{attempt.results[q.id] ? " ✓" : ""}
           </button>
         ))}
-        <button className="btn ml-auto" disabled={busy} onClick={() => (confirming ? finish() : setConfirming(true))}>
+        {left !== undefined && (
+          <span role="timer" className="ml-auto self-center font-bold">
+            Time left {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
+          </span>
+        )}
+        <button className="btn" disabled={busy} onClick={() => (confirming ? finish() : setConfirming(true))}>
           {confirming ? "Click again to finish" : "Finish assessment"}
         </button>
       </nav>
@@ -95,15 +117,16 @@ function Workspace({ level, language }: { level: number; language: Language }) {
           <p className="text-sm">{language} (change it in the header)</p>
           <Editor height="420px" theme="vs-dark" path={`${attempt.id}-${question.id}`} language={editor[language].id}
             value={source} onChange={(v) => edit(v ?? "")} options={{ minimap: { enabled: false }, automaticLayout: true }} />
-          <div className="flex gap-2">
-            {([["Run code", run], ["Submit code", submit], ["Reset code", () => edit(editor[language].starter)]] as const).map(([label, action]) => (
+          <div className="flex flex-wrap gap-2">
+            {([["Run code", run], ["Submit code", submit], ["Get hint", askHint], ["Reset code", () => edit(editor[language].starter)]] as const).map(([label, action]) => (
               <button key={label} disabled={busy} onClick={action} className="rounded-md bg-slate-700 px-3 py-2 disabled:opacity-50">{label}</button>
             ))}
           </div>
           <div aria-live="polite" className="max-h-72 space-y-2 overflow-auto rounded bg-black p-3 font-mono text-sm">
             {busy && <p>Working…</p>}
-            {!busy && !error && !verdict && !runs.length && <p>Run or submit to see output.</p>}
+            {!busy && !error && !verdict && !hint && !runs.length && <p>Run or submit to see output.</p>}
             {error && <p className="text-red-300">{error}</p>}
+            {hint && <p className="whitespace-pre-wrap">AI hint (may be wrong): {hint}</p>}
             {runs.map((r, i) => (
               <pre key={i} className="whitespace-pre-wrap">
                 {`Sample ${i + 1}: ${r.passed ? "Passed" : "Failed"} (${r.status})\nExpected: ${r.expected}\nOutput: ${r.stdout}\n${r.compile_output}${r.stderr}`}

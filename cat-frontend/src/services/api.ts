@@ -23,7 +23,7 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
 export interface Attempt {
   id: string; language: Language; level: LevelId; question_ids: string[];
   results: Record<string, boolean>; percentage: number | null; passed: boolean | null;
-  seconds_taken: number | null; finished_at: string | null;
+  seconds_taken: number | null; seconds_left: number; finished_at: string | null;
 }
 export interface Question {
   id: string; title: string; description: string; input_format: string; output_format: string;
@@ -71,5 +71,6 @@ export const api = {
   finish: (id: string) => request<Attempt>(`/api/assessments/${id}/finish`, "POST"),
   question: (id: string, l: Language) => request<Question>(`/api/questions/${id}?language=${lang(l)}`),
   run: (work: Work) => request<RunResult[]>("/api/submissions/run", "POST", work),
+  hint: (work: Work) => request<{ hint: string }>("/api/submissions/hint", "POST", work),
   submit: (work: Work) => request<SubmitResult>("/api/submissions", "POST", work),
 };

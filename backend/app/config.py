@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_api_key: str = ""  # backend only; Ollama needs none
     llm_base_url: str = ""
+    assessment_minutes: int = 30
     mock_executor: bool = False
     judge0_url: str = ""
     judge0_auth_header: str = ""

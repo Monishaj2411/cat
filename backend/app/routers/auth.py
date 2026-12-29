@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException, Response
+from time import monotonic
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from ..config import settings
 from ..repositories.activity import record
@@ -7,6 +9,11 @@ from ..schemas import LoginIn, ProfileIn, RegisterIn, UserOut
 from ..security import create_token, current_user, hasher
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+
+
+# Failed logins per (address, email). In memory, so a restart clears it.
+failures: dict[tuple[str, str], list[float]] = {}
+MAX_FAILURES, WINDOW = 5, 15 * 60
 
 
 def start_session(response: Response, user: User) -> User:
@@ -26,10 +33,16 @@ def register(body: RegisterIn, response: Response):
 
 
 @router.post("/login", response_model=UserOut)
-def login(body: LoginIn, response: Response):
+def login(body: LoginIn, request: Request, response: Response):
+    key = (request.client.host, body.email.lower())
+    recent_failures = [t for t in failures.get(key, []) if monotonic() - t < WINDOW]
+    if len(recent_failures) >= MAX_FAILURES:
+        raise HTTPException(429, "Too many failed logins. Try again in 15 minutes.")
     user = users.by_email(body.email)
     if not user or not hasher.verify(body.password, user.password_hash):
+        failures[key] = recent_failures + [monotonic()]
         raise HTTPException(401, "Email or password is incorrect.")
+    failures.pop(key, None)
     record(user.id, "login", "Logged in")
     return start_session(response, user)
 

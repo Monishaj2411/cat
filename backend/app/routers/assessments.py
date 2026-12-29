@@ -48,6 +48,11 @@ def run(body: SubmitIn, user: User = Depends(current_user)):
     return service.run(user.id, body.attempt_id, body.question_id, body.code)
 
 
+@router.post("/submissions/hint", tags=["Submissions"])
+def hint(body: SubmitIn, user: User = Depends(current_user)):
+    return {"hint": service.hint(user.id, body.attempt_id, body.question_id, body.code)}
+
+
 @router.post("/submissions", tags=["Submissions"])
 def submit(body: SubmitIn, user: User = Depends(current_user)):
     return service.submit(user.id, body.attempt_id, body.question_id, body.code)
