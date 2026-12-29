@@ -1,4 +1,5 @@
 import os
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 import pytest
@@ -12,6 +13,7 @@ os.environ.update(DATABASE_URL=url, DIRECT_DATABASE_URL="", MOCK_EXECUTOR="true"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.ai.providers import AIError, get_provider  # noqa: E402
 from app.database import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.seed import seed  # noqa: E402
@@ -38,8 +40,28 @@ def test_assessment_flow():
     for qid in a["question_ids"]:
         assert "hidden_tests" not in me.get(f"/api/questions/{qid}?language=Python").json()
         work = {"attempt_id": a["id"], "question_id": qid, "code": "MOCK_PASS"}
-        assert me.post("/api/submissions", json=work).json()["solved"]
+        with ThreadPoolExecutor(4) as pool:  # simultaneous submissions
+            replies = list(pool.map(lambda _: me.post("/api/submissions", json=work), range(4)))
+        assert all(r.json()["solved"] for r in replies)
     assert me.post(f"/api/assessments/{a['id']}/finish").json()["percentage"] == 100
     assert me.post("/api/assessments", json=level2).status_code == 200
     assert me.post("/api/assessments", json={**level2, "language": "Java"}).status_code == 403
     assert me.get("/api/leaderboards/python").status_code == 200
+    kinds = {x["type"] for x in me.get("/api/users/me/activity").json()}
+    assert {"registration", "question_solved", "assessment_completed", "level_unlocked"} <= kinds
+
+
+def test_auth_profile_and_ai():
+    name = "u" + uuid4().hex[:8]
+    me, anon = register(name), TestClient(app)
+    assert anon.get("/api/dashboard?language=Python").status_code == 401
+    bad = {"email": f"{name}@example.com", "password": "wrong-password"}
+    assert anon.post("/api/auth/login", json=bad).status_code == 401
+    assert anon.post("/api/auth/login", json={**bad, "password": "TestPass123"}).status_code == 200
+    assert me.patch("/api/auth/me", json={"username": name + "x"}).json()["username"] == name + "x"
+    assert me.patch("/api/auth/me", json={"username": "a b"}).status_code == 422
+    assert me.get("/api/dashboard?language=Rust").json()["stats"]["questions_attempted"] == 0
+    with pytest.raises(AIError):
+        get_provider()
+    assert me.post("/api/auth/logout").status_code == 204
+    assert me.get("/api/auth/me").status_code == 401

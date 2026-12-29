@@ -3,6 +3,7 @@ from sqlalchemy.exc import IntegrityError
 
 from ..database import SessionLocal
 from ..models import User
+from .activity import log
 
 
 class SqlUserRepository:
@@ -11,6 +12,8 @@ class SqlUserRepository:
             with SessionLocal.begin() as db:
                 user = User(username=username, email=email.lower(), password_hash=password_hash)
                 db.add(user)
+                db.flush()
+                log(db, user.id, "registration", "Account created")
             return user
         except IntegrityError:  # the database rejects duplicates, even simultaneous ones
             return None
@@ -26,6 +29,15 @@ class SqlUserRepository:
     def revoke_tokens(self, user_id: str) -> None:
         with SessionLocal.begin() as db:
             db.execute(update(User).where(User.id == user_id).values(token_version=User.token_version + 1))
+
+    def rename(self, user_id: str, username: str) -> User | None:
+        try:
+            with SessionLocal.begin() as db:
+                user = db.get(User, user_id)
+                user.username = username
+            return user
+        except IntegrityError:
+            return None
 
 
 users = SqlUserRepository()

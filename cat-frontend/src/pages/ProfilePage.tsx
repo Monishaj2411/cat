@@ -6,9 +6,26 @@ import { levels } from "../mocks/data";
 import { api, type Attempt, type Dashboard } from "../services/api";
 
 export default function ProfilePage() {
-  const { user, language } = useApp();
+  const { user, language, signIn } = useApp();
+  const [name, setName] = useState(user?.username ?? "");
+  const [message, setMessage] = useState("");
+  const [activity, setActivity] = useState<Awaited<ReturnType<typeof api.activity>>>([]);
   const [data, setData] = useState<{ dash: Dashboard; history: Attempt[] }>();
   const [error, setError] = useState("");
+
+  async function rename() {
+    setMessage("Saving…");
+    try {
+      signIn(await api.rename(name.trim()));
+      setMessage("Username saved.");
+    } catch (e) {
+      setMessage((e as Error).message);
+    }
+  }
+
+  useEffect(() => {
+    api.activity().then(setActivity).catch((e: Error) => setError(e.message));
+  }, []);
 
   useEffect(() => {
     Promise.all([api.dashboard(language), api.history()])
@@ -34,6 +51,11 @@ export default function ProfilePage() {
       <section className="rounded-lg bg-white p-4">
         <h1 className="text-2xl font-bold">{user?.username}</h1>
         <p>{user?.email}</p>
+        <div className="my-3 flex flex-wrap items-center gap-2">
+          <input aria-label="Username" className="field max-w-xs" value={name} onChange={(e) => setName(e.target.value)} />
+          <button className="btn" onClick={rename}>Save username</button>
+          <span role="status">{message}</span>
+        </div>
         <p>Languages: {used.join(", ") || "none yet"}</p>
         <label className="mt-3 block">Overall progress: {Math.round(data.dash.overall_progress)}%
           <progress className="block w-full" max={100} value={data.dash.overall_progress} />
@@ -50,6 +72,11 @@ export default function ProfilePage() {
         </ul>
       </section>
       <section className="rounded-lg bg-white p-4">
+        <h2 className="mb-2 font-bold">Recent activity</h2>
+        {!activity.length && <p>No activity yet.</p>}
+        <ul className="mb-4">
+          {activity.slice(0, 8).map((x, i) => <li key={i}>{x.description}, {new Date(x.created_at).toLocaleString()}</li>)}
+        </ul>
         <h2 className="mb-2 font-bold">Assessment history</h2>
         {!finished.length && <p>No finished assessments yet.</p>}
         <ul className="divide-y divide-slate-200">

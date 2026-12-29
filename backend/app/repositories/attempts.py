@@ -2,11 +2,12 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 
 from ..database import SessionLocal
 from ..languages import Language
-from ..models import Assessment, AssessmentQuestion, Question, Submission
+from ..models import Assessment, AssessmentQuestion, Question, Submission, UserProgress
+from .activity import log
 
 
 def now() -> datetime:
@@ -68,10 +69,36 @@ class SqlAttemptRepository:
 
     def finish(self, a: Attempt, earned: int, passed: bool) -> None:
         with SessionLocal.begin() as db:  # only an unfinished assessment can change
-            db.execute(update(Assessment)
+            changed = db.execute(update(Assessment)
                        .where(Assessment.id == a.id, Assessment.status == "in_progress")
                        .values(status="finished", finished_at=a.finished_at, marks_obtained=earned,
                                percentage=a.percentage, passed=passed))
+            if not changed.rowcount:
+                return
+            lang = language_id(a.language)
+            count, best, ever_passed = db.execute(
+                select(func.count(), func.max(Assessment.percentage), func.bool_or(Assessment.passed))
+                .where(Assessment.user_id == a.user_id, Assessment.language_id == lang,
+                       Assessment.level_id == a.level, Assessment.status == "finished")).one()
+
+            def row(level: int) -> UserProgress:
+                found = db.get(UserProgress, (a.user_id, lang, level))
+                if not found:
+                    found = UserProgress(user_id=a.user_id, language_id=lang, level_id=level,
+                                         unlocked=False, completed=False, attempts=0)
+                    db.add(found)
+                return found
+
+            current = row(a.level)
+            current.unlocked, current.completed = True, bool(ever_passed)
+            current.best_score, current.attempts = best, count
+            log(db, a.user_id, "assessment_completed",
+                f"{a.language.value} level {a.level}: {a.percentage:.0f}%")
+            if passed and a.level < 3:
+                following = row(a.level + 1)
+                if not following.unlocked:
+                    following.unlocked = True
+                    log(db, a.user_id, "level_unlocked", f"{a.language.value} level {a.level + 1}")
 
 
 attempts = SqlAttemptRepository()

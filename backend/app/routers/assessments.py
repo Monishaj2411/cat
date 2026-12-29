@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from ..languages import Language
+from ..repositories.activity import recent
 from ..repositories.attempts import attempts
 from ..repositories.progress import progress
 from ..repositories.users import User
@@ -59,3 +60,8 @@ def my_progress(language: Language, user: User = Depends(current_user)):
              "unlocked": progress.is_unlocked(user.id, language, level),
              "best_percentage": max((a.percentage for a in done if a.level == level), default=None)}
             for level in (1, 2, 3)]
+
+
+@router.get("/users/me/activity", tags=["Users"])
+def my_activity(user: User = Depends(current_user)):
+    return recent(user.id)

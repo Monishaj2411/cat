@@ -136,3 +136,12 @@ class UserProgress(Base):
     completed: Mapped[bool] = mapped_column(default=False)
     best_score: Mapped[float | None]
     attempts: Mapped[int] = mapped_column(default=0)
+
+
+class UserActivity(Base):
+    __tablename__ = "user_activity"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = fk("users.id", index=True)
+    activity_type: Mapped[str] = mapped_column(String(30))
+    description: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())

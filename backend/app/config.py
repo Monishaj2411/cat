@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     direct_database_url: str = ""  # used by migrations
     piston_url: str = ""  # self-hosted Piston
+    llm_provider: str = ""
+    llm_model: str = ""
+    llm_api_key: str = ""  # backend only; Ollama needs none
+    llm_base_url: str = ""
     mock_executor: bool = False
     judge0_url: str = ""
     judge0_auth_header: str = ""

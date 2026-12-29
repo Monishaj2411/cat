@@ -3,17 +3,24 @@ from sqlalchemy import select
 from ..database import SessionLocal
 from ..languages import Language
 from ..models import Submission
+from .activity import log
 from .attempts import language_id
 
 
 class SqlSubmissionRepository:
     def add(self, attempt, question, code: str, result: dict) -> None:
         with SessionLocal.begin() as db:
+            solved_before = db.scalar(select(Submission.id).where(
+                Submission.user_id == attempt.user_id, Submission.question_id == question.id,
+                Submission.language_id == language_id(attempt.language),
+                Submission.marks_obtained > 0).limit(1))
             db.add(Submission(user_id=attempt.user_id, assessment_id=attempt.id,
                               question_id=question.id, language_id=language_id(attempt.language),
                               source_code=code, status=result["status"],
                               tests_passed=result["tests_passed"], tests_total=result["tests_total"],
                               marks_obtained=question.max_marks if result["solved"] else 0))
+            if result["solved"] and not solved_before:
+                log(db, attempt.user_id, "question_solved", question.title)
 
     def recent(self, user_id: str, limit: int = 5) -> list[dict]:
         with SessionLocal() as db:

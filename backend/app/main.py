@@ -6,7 +6,7 @@ from .routers import assessments, auth, dashboard, languages, leaderboards, ques
 
 app = FastAPI(title="CAT API")
 app.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_origin],
-                   allow_credentials=True, allow_methods=["GET", "POST"],
+                   allow_credentials=True, allow_methods=["GET", "POST", "PATCH"],
                    allow_headers=["Content-Type"])
 for module in (auth, languages, questions, assessments, leaderboards, dashboard):
     app.include_router(module.router)

@@ -59,6 +59,8 @@ export const api = {
   login: (email: string, password: string) => request<User>("/api/auth/login", "POST", { email, password }),
   register: (username: string, email: string, password: string) =>
     request<User>("/api/auth/register", "POST", { username, email, password }),
+  rename: (username: string) => request<User>("/api/auth/me", "PATCH", { username }),
+  activity: () => request<{ type: string; description: string; created_at: string }[]>("/api/users/me/activity"),
   logout: () => request<void>("/api/auth/logout", "POST"),
   dashboard: (l: Language) => request<Dashboard>(`/api/dashboard?language=${lang(l)}`),
   history: () => request<Attempt[]>("/api/assessments"),
