@@ -17,6 +17,7 @@ from app.ai.providers import AIError, get_provider  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.database import Base, engine  # noqa: E402
 from app.main import app  # noqa: E402
+from app.services.blueprint import BLUEPRINT  # noqa: E402
 from app.seed import seed  # noqa: E402
 
 
@@ -82,3 +83,18 @@ def test_hint_timer_and_rate_limit(monkeypatch):
     bad = {"email": f"{name}@example.com", "password": "wrong-password"}
     codes = [me.post("/api/auth/login", json=bad).status_code for _ in range(6)]
     assert codes == [401] * 5 + [429]
+
+
+def test_topic_groups_and_test_counts():
+    me = register("g" + uuid4().hex[:8])
+    seen = []
+    for _ in range(3):
+        a = me.post("/api/assessments", json={"language": "Rust", "level": 1}).json()
+        assert all(len(set(a["question_ids"]) & group) == 1 for group in BLUEPRINT[1])
+        seen += a["question_ids"]
+        work = {"attempt_id": a["id"], "question_id": a["question_ids"][0], "code": "MOCK_PASS"}
+        solved = me.post("/api/submissions", json=work).json()
+        me.post(f"/api/assessments/{a['id']}/finish")
+        result = me.get(f"/api/assessments/{a['id']}").json()
+        assert result["tests_passed"] == solved["tests_total"] < result["tests_total"]
+    assert len(set(seen)) == 15  # no repeats across three attempts

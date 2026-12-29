@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from ..database import SessionLocal
 from ..languages import Language
@@ -21,6 +21,12 @@ class SqlSubmissionRepository:
                               marks_obtained=question.max_marks if result["solved"] else 0))
             if result["solved"] and not solved_before:
                 log(db, attempt.user_id, "question_solved", question.title)
+
+    def best_tests(self, attempt_id: str) -> dict[str, int]:
+        with SessionLocal() as db:
+            return dict(db.execute(select(Submission.question_id, func.max(Submission.tests_passed))
+                                   .where(Submission.assessment_id == attempt_id)
+                                   .group_by(Submission.question_id)).all())
 
     def recent(self, user_id: str, limit: int = 5) -> list[dict]:
         with SessionLocal() as db:

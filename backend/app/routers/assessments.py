@@ -5,6 +5,8 @@ from ..languages import Language
 from ..repositories.activity import recent
 from ..repositories.attempts import attempts
 from ..repositories.progress import progress
+from ..repositories.questions import questions
+from ..repositories.submissions import submissions
 from ..repositories.users import User
 from ..security import current_user
 from ..services import assessments as service
@@ -35,7 +37,10 @@ def history(user: User = Depends(current_user)):
 
 @router.get("/assessments/{attempt_id}", tags=["Assessments"])
 def get_one(attempt_id: str, user: User = Depends(current_user)):
-    return service.view(service.owned(user.id, attempt_id))
+    attempt = service.owned(user.id, attempt_id)
+    total = sum(len(questions.get(q).hidden_tests) for q in attempt.question_ids)
+    passed = sum(submissions.best_tests(attempt_id).values())
+    return {**service.view(attempt), "tests_passed": passed, "tests_total": total}
 
 
 @router.post("/assessments/{attempt_id}/finish", tags=["Assessments"])

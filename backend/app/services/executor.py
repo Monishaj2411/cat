@@ -122,10 +122,12 @@ def run_hidden_tests(code: str, language: Language, question: Question) -> dict:
     for test in question.hidden_tests:
         result = execute(code, language, test)
         if result["status_id"] != 3:
-            status = result["status"]
+            if status == "Accepted":
+                status = result["status"]  # report the first failure
             if result["status_id"] == 6:  # compiler messages hold no test data
                 compile_output = result["compile_output"]
-            break
+                break  # it can't compile, so the other tests would fail too
+            continue
         passed += 1
     return {"tests_passed": passed, "tests_total": total, "status": status,
             "compile_output": compile_output, "solved": passed == total,

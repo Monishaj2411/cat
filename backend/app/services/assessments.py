@@ -11,6 +11,7 @@ from ..repositories.attempts import Attempt, attempts, now
 from ..repositories.progress import progress
 from ..repositories.questions import questions
 from ..repositories.submissions import submissions
+from .blueprint import pick
 from .executor import run_hidden_tests, run_samples
 
 QUESTIONS_PER_ASSESSMENT = 5  # raise to 5 or 10 when the bank is larger
@@ -51,7 +52,7 @@ def start(user_id: str, language: Language, level: int) -> Attempt:
         # Unseen questions first, then the least recently seen; ties are random.
         random.shuffle(pool)
         pool.sort(key=lambda q: last_seen.get(q.id, 0))
-        attempt = Attempt(user_id, language, level, [q.id for q in pool[:QUESTIONS_PER_ASSESSMENT]])
+        attempt = Attempt(user_id, language, level, [q.id for q in pick(level, pool, QUESTIONS_PER_ASSESSMENT)])
         attempts.add(attempt)
         return attempt
 

@@ -23,7 +23,7 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
 export interface Attempt {
   id: string; language: Language; level: LevelId; question_ids: string[];
   results: Record<string, boolean>; percentage: number | null; passed: boolean | null;
-  seconds_taken: number | null; seconds_left: number; finished_at: string | null;
+  seconds_taken: number | null; seconds_left: number; tests_passed?: number; tests_total?: number; finished_at: string | null;
 }
 export interface Question {
   id: string; title: string; description: string; input_format: string; output_format: string;
