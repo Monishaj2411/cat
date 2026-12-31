@@ -1,5 +1,5 @@
 import { NavLink, Navigate, Outlet } from "react-router";
-import { BookOpen, Code2, History, LayoutDashboard, LogOut, Trophy, User } from "lucide-react";
+import { BookOpen, Code2, History, LayoutDashboard, LogOut, Target, Trophy, User } from "lucide-react";
 import { useApp } from "../hooks/useApp";
 import { LANGUAGES, type Language } from "../types";
 
@@ -7,6 +7,7 @@ const links = [
   { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
   { to: "/levels", label: "Levels", Icon: BookOpen },
   { to: "/practice", label: "Practice", Icon: Code2 },
+  { to: "/coach", label: "Coach", Icon: Target },
   { to: "/history", label: "History", Icon: History },
   { to: "/leaderboard", label: "Leaderboard", Icon: Trophy },
   { to: "/profile", label: "Profile", Icon: User },

@@ -11,6 +11,7 @@ import ProfilePage from "./pages/ProfilePage";
 import PracticePage from "./pages/PracticePage";
 import PracticeSolvePage from "./pages/PracticeSolvePage";
 import HistoryPage from "./pages/HistoryPage";
+import CoachPage from "./pages/CoachPage";
 import LevelsPage from "./pages/LevelsPage";
 import ResultPage from "./pages/ResultPage";
 import "./index.css";
@@ -29,6 +30,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/practice/:id" element={<PracticeSolvePage />} />
             <Route path="/history" element={<HistoryPage />} />
+            <Route path="/coach" element={<CoachPage />} />
             <Route path="/levels" element={<LevelsPage />} />
             <Route path="/assessment/:level" element={<CodingPage />} />
             <Route path="/results/:id" element={<ResultPage />} />

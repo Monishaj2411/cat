@@ -59,6 +59,13 @@ export interface HistoryItem {
   tests_passed: number; tests_total: number; submitted_at: string;
 }
 
+export interface Coach {
+  submissions: number;
+  weak_topics: { topic: string; attempts: number; failed: number }[];
+  suggestions: { id: string; title: string; topic: string }[];
+  mistakes: { status: string; count: number }[];
+}
+
 const lang = (l: Language) => encodeURIComponent(l);
 type Work = { attempt_id: string; question_id: string; code: string };
 
@@ -80,6 +87,7 @@ export const api = {
   submissionCode: (source: string, id: string) => request<{ source_code: string }>(`/api/history/${source}/${id}`),
   customRun: (work: { language: Language; code: string; stdin: string }) =>
     request<RunResult>("/api/custom-run", "POST", work),
+  coach: (l: Language) => request<Coach>(`/api/coach?language=${lang(l)}`),
   progress: (l: Language) => request<LevelProgress[]>(`/api/users/me/progress?language=${lang(l)}`),
   start: (language: Language, level: number) => request<Attempt>("/api/assessments", "POST", { language, level }),
   attempt: (id: string) => request<Attempt>(`/api/assessments/${id}`),

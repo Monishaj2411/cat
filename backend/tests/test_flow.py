@@ -126,3 +126,15 @@ def test_custom_run():
     me = register("c" + uuid4().hex[:8])
     assert me.post("/api/custom-run", json=body).status_code == 200
     assert me.post("/api/custom-run", json={**body, "stdin": "x" * 10001}).status_code == 422
+
+
+def test_coach():
+    me = register("k" + uuid4().hex[:8])
+    work = {"question_id": "b-vowels", "language": "Python", "code": "wrong"}
+    for _ in range(3):
+        me.post("/api/practice/submit", json=work)
+    data = me.get("/api/coach?language=Python").json()
+    assert data["weak_topics"] == [{"topic": "strings", "attempts": 3, "failed": 3}]
+    assert "b-vowels" in [q["id"] for q in data["suggestions"]]
+    assert sum(m["count"] for m in data["mistakes"]) == 3
+    assert me.get("/api/coach?language=Java").json()["submissions"] == 0
