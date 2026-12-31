@@ -100,7 +100,7 @@ function Workspace({ level, language }: { level: number; language: Language }) {
         </button>
       </nav>
       <div className="grid gap-3 lg:grid-cols-2">
-        <section className="space-y-3 rounded-lg bg-white p-4">
+        <section className="card space-y-4 lg:max-h-[80vh] lg:overflow-y-auto">
           <h1 className="text-xl font-bold">{question.title}</h1>
           <p>{question.description}</p>
           {([["Input format", question.input_format], ["Output format", question.output_format], ["Constraints", question.constraints]]).map(([title, text]) => (
@@ -119,7 +119,7 @@ function Workspace({ level, language }: { level: number; language: Language }) {
             value={source} onChange={(v) => edit(v ?? "")} options={{ minimap: { enabled: false }, automaticLayout: true }} />
           <div className="flex flex-wrap gap-2">
             {([["Run code", run], ["Submit code", submit], ["Get hint", askHint], ["Reset code", () => edit(editor[language].starter)]] as const).map(([label, action]) => (
-              <button key={label} disabled={busy} onClick={action} className="rounded-md bg-slate-700 px-3 py-2 disabled:opacity-50">{label}</button>
+              <button key={label} disabled={busy} onClick={action} className={`rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 ${label === "Submit code" ? "bg-pass" : "bg-slate-700"}`}>{label}</button>
             ))}
           </div>
           <div aria-live="polite" className="max-h-72 space-y-2 overflow-auto rounded bg-black p-3 font-mono text-sm">

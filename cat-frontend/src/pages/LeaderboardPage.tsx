@@ -33,7 +33,7 @@ export default function LeaderboardPage() {
       {!error && !rows && <p role="status">Loading…</p>}
       {!error && rows?.length === 0 && <p>No rankings yet. Finish a {selected} assessment to appear here.</p>}
       {!error && !!rows?.length && (
-        <div className="overflow-x-auto rounded-lg bg-white">
+        <div className="card overflow-x-auto">
           <table className="w-full text-left">
             <thead>
               <tr className="border-b">

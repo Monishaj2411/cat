@@ -98,3 +98,13 @@ def test_topic_groups_and_test_counts():
         result = me.get(f"/api/assessments/{a['id']}").json()
         assert result["tests_passed"] == solved["tests_total"] < result["tests_total"]
     assert len(set(seen)) == 15  # no repeats across three attempts
+
+
+def test_practice():
+    me = register("p" + uuid4().hex[:8])
+    items = me.get("/api/practice?language=Python").json()
+    assert len(items) == 15 and {q["level"] for q in items} == {1}
+    work = {"question_id": items[0]["id"], "language": "Python", "code": "MOCK_PASS"}
+    assert me.post("/api/practice/submit", json=work).json()["solved"]
+    assert me.post("/api/practice/run", json={**work, "question_id": "i-gcd"}).status_code == 403
+    assert me.get("/api/assessments").json() == []  # practice creates no attempt

@@ -26,6 +26,7 @@ export default function DashboardPage() {
 
   const tiles = [
     ["Overall progress", `${Math.round(data.overall_progress)}%`],
+    ["Assessments taken", s.assessments_taken],
     ["Current level", levels[s.current_level - 1].name],
     ["Latest score", data.latest_result ? `${Math.round(data.latest_result.percentage ?? 0)}%` : "None yet"],
     ["Questions attempted", s.questions_attempted],
@@ -48,13 +49,14 @@ export default function DashboardPage() {
       </header>
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-slate-200 bg-white p-3">
+          <div key={label} className="card">
             <dt className="text-sm text-slate-600">{label}</dt>
             <dd className="text-2xl font-bold">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="grid gap-3 md:grid-cols-3">
+      <h2 className="text-lg font-bold">Your levels</h2>
+      <div className="grid gap-4 md:grid-cols-3">
         {levels.map((level) => {
           const row = rows.find((r) => r.level === level.id);
           return <LevelCard key={level.id} level={level} unlocked={!!row?.unlocked} score={row?.best_percentage ?? undefined} />;
@@ -62,7 +64,7 @@ export default function DashboardPage() {
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         {charts.map((chart) => (
-          <section key={chart.title} className="min-w-0 rounded-lg bg-white p-3">
+          <section key={chart.title} className="card min-w-0">
             <h2 className="mb-2 font-bold">{chart.title}</h2>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={chart.points}>
@@ -76,13 +78,13 @@ export default function DashboardPage() {
           </section>
         ))}
       </div>
-      <section className="rounded-lg bg-white p-3">
+      <section className="card">
         <h2 className="mb-2 font-bold">Recent submissions</h2>
         {!data.recent_submissions.length && <p>No submissions yet. Start a level to make your first one.</p>}
         <ul className="divide-y divide-slate-200">
           {data.recent_submissions.map((r, i) => (
             <li key={i} className="flex flex-wrap justify-between gap-2 py-2">
-              <span>{r.question_id} ({r.language})</span>
+              <span className="capitalize">{r.question_id.slice(2).replace(/-/g, " ")} ({r.language})</span>
               <span className={r.solved ? "text-pass" : "text-red-700"}>{r.solved ? "Solved" : "Not solved"}</span>
               <time className="text-sm text-slate-600">{new Date(r.submitted_at).toLocaleString()}</time>
             </li>

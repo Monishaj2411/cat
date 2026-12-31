@@ -20,7 +20,7 @@ export default function LevelsPage() {
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {!error && data?.language !== language && <p role="status">Loading…</p>}
       {!error && data?.language === language && (
-        <div className="space-y-4">
+        <div className="grid gap-4 md:grid-cols-3">
           {levels.map((level) => {
             const row = data.rows.find((r) => r.level === level.id);
             return <LevelCard key={level.id} level={level} unlocked={!!row?.unlocked} score={row?.best_percentage ?? undefined} />;

@@ -44,12 +44,15 @@ export interface Dashboard {
   stats: Stats; languages: Record<Language, Stats>; latest_result: Attempt | null;
   recent_submissions: { question_id: string; language: Language; solved: boolean; submitted_at: string }[];
 }
-interface Stats { problems_solved: number; questions_attempted: number; accuracy: number; current_level: LevelId }
+interface Stats { assessments_taken: number; problems_solved: number; questions_attempted: number; accuracy: number; current_level: LevelId }
 
 export interface Leader {
   rank: number; username: string; score: number; problems_solved: number;
   accuracy: number; current_level: LevelId; is_me: boolean;
 }
+
+export interface PracticeItem { id: string; title: string; topic: string; level: LevelId }
+type PracticeWork = { question_id: string; language: Language; code: string };
 
 const lang = (l: Language) => encodeURIComponent(l);
 type Work = { attempt_id: string; question_id: string; code: string };
@@ -65,6 +68,9 @@ export const api = {
   dashboard: (l: Language) => request<Dashboard>(`/api/dashboard?language=${lang(l)}`),
   history: () => request<Attempt[]>("/api/assessments"),
   leaderboard: (l: Language) => request<Leader[]>(`/api/leaderboards/${l === "C++" ? "cpp" : l.toLowerCase()}`),
+  practiceList: (l: Language) => request<PracticeItem[]>(`/api/practice?language=${lang(l)}`),
+  practiceRun: (work: PracticeWork) => request<RunResult[]>("/api/practice/run", "POST", work),
+  practiceSubmit: (work: PracticeWork) => request<SubmitResult>("/api/practice/submit", "POST", work),
   progress: (l: Language) => request<LevelProgress[]>(`/api/users/me/progress?language=${lang(l)}`),
   start: (language: Language, level: number) => request<Attempt>("/api/assessments", "POST", { language, level }),
   attempt: (id: string) => request<Attempt>(`/api/assessments/${id}`),

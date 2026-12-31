@@ -8,6 +8,8 @@ import CodingPage from "./pages/CodingPage";
 import DashboardPage from "./pages/DashboardPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
 import ProfilePage from "./pages/ProfilePage";
+import PracticePage from "./pages/PracticePage";
+import PracticeSolvePage from "./pages/PracticeSolvePage";
 import LevelsPage from "./pages/LevelsPage";
 import ResultPage from "./pages/ResultPage";
 import "./index.css";
@@ -23,6 +25,8 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/practice/:id" element={<PracticeSolvePage />} />
             <Route path="/levels" element={<LevelsPage />} />
             <Route path="/assessment/:level" element={<CodingPage />} />
             <Route path="/results/:id" element={<ResultPage />} />

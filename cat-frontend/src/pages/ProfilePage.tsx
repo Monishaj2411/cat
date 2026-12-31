@@ -48,7 +48,7 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-4">
-      <section className="rounded-lg bg-white p-4">
+      <section className="card">
         <h1 className="text-2xl font-bold">{user?.username}</h1>
         <p>{user?.email}</p>
         <div className="my-3 flex flex-wrap items-center gap-2">
@@ -61,7 +61,7 @@ export default function ProfilePage() {
           <progress className="block w-full" max={100} value={data.dash.overall_progress} />
         </label>
       </section>
-      <section className="rounded-lg bg-white p-4">
+      <section className="card">
         <h2 className="mb-2 font-bold">Achievements</h2>
         <ul className="flex flex-wrap gap-2">
           {achievements.map((a) => (
@@ -71,7 +71,7 @@ export default function ProfilePage() {
           ))}
         </ul>
       </section>
-      <section className="rounded-lg bg-white p-4">
+      <section className="card">
         <h2 className="mb-2 font-bold">Recent activity</h2>
         {!activity.length && <p>No activity yet.</p>}
         <ul className="mb-4">
