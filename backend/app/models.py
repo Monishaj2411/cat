@@ -145,3 +145,16 @@ class UserActivity(Base):
     activity_type: Mapped[str] = mapped_column(String(30))
     description: Mapped[str] = mapped_column(String(200))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class PracticeSubmission(Base):
+    __tablename__ = "practice_submissions"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = fk("users.id", index=True)
+    question_id: Mapped[str] = fk("questions.id")
+    language_id: Mapped[int] = fk("languages.id")
+    source_code: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(50))
+    tests_passed: Mapped[int]
+    tests_total: Mapped[int]
+    submitted_at: Mapped[datetime] = mapped_column(server_default=func.now())

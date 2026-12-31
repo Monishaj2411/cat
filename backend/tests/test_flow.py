@@ -108,3 +108,13 @@ def test_practice():
     assert me.post("/api/practice/submit", json=work).json()["solved"]
     assert me.post("/api/practice/run", json={**work, "question_id": "i-gcd"}).status_code == 403
     assert me.get("/api/assessments").json() == []  # practice creates no attempt
+
+
+def test_history_is_private():
+    me, other = register("h" + uuid4().hex[:8]), register("h" + uuid4().hex[:8])
+    work = {"question_id": "b-vowels", "language": "Python", "code": "MOCK_PASS"}
+    me.post("/api/practice/submit", json=work)
+    item = me.get("/api/history").json()[0]
+    url = f"/api/history/{item['source']}/{item['id']}"
+    assert me.get(url).json()["source_code"] == "MOCK_PASS"
+    assert other.get(url).status_code == 404 and other.get("/api/history").json() == []

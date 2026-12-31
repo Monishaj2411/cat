@@ -54,6 +54,11 @@ export interface Leader {
 export interface PracticeItem { id: string; title: string; topic: string; level: LevelId }
 type PracticeWork = { question_id: string; language: Language; code: string };
 
+export interface HistoryItem {
+  id: string; source: string; title: string; language: Language; status: string;
+  tests_passed: number; tests_total: number; submitted_at: string;
+}
+
 const lang = (l: Language) => encodeURIComponent(l);
 type Work = { attempt_id: string; question_id: string; code: string };
 
@@ -71,6 +76,8 @@ export const api = {
   practiceList: (l: Language) => request<PracticeItem[]>(`/api/practice?language=${lang(l)}`),
   practiceRun: (work: PracticeWork) => request<RunResult[]>("/api/practice/run", "POST", work),
   practiceSubmit: (work: PracticeWork) => request<SubmitResult>("/api/practice/submit", "POST", work),
+  history_list: () => request<HistoryItem[]>("/api/history"),
+  submissionCode: (source: string, id: string) => request<{ source_code: string }>(`/api/history/${source}/${id}`),
   progress: (l: Language) => request<LevelProgress[]>(`/api/users/me/progress?language=${lang(l)}`),
   start: (language: Language, level: number) => request<Attempt>("/api/assessments", "POST", { language, level }),
   attempt: (id: string) => request<Attempt>(`/api/assessments/${id}`),

@@ -2,7 +2,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from ..database import SessionLocal
 from ..languages import Language
+from ..models import PracticeSubmission
 from ..repositories.progress import progress
 from ..repositories.questions import questions
 from ..repositories.users import User
@@ -41,4 +43,11 @@ def run(body: CodeIn, user: User = Depends(current_user)):
 
 @router.post("/submit")
 def submit(body: CodeIn, user: User = Depends(current_user)):
-    return run_hidden_tests(body.code, body.language, allowed(user, body))
+    result = run_hidden_tests(body.code, body.language, allowed(user, body))
+    with SessionLocal.begin() as db:
+        db.add(PracticeSubmission(
+            user_id=user.id, question_id=body.question_id,
+            language_id=list(Language).index(body.language) + 1, source_code=body.code,
+            status=result["status"], tests_passed=result["tests_passed"],
+            tests_total=result["tests_total"]))
+    return result
