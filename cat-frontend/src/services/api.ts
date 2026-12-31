@@ -78,6 +78,8 @@ export const api = {
   practiceSubmit: (work: PracticeWork) => request<SubmitResult>("/api/practice/submit", "POST", work),
   history_list: () => request<HistoryItem[]>("/api/history"),
   submissionCode: (source: string, id: string) => request<{ source_code: string }>(`/api/history/${source}/${id}`),
+  customRun: (work: { language: Language; code: string; stdin: string }) =>
+    request<RunResult>("/api/custom-run", "POST", work),
   progress: (l: Language) => request<LevelProgress[]>(`/api/users/me/progress?language=${lang(l)}`),
   start: (language: Language, level: number) => request<Attempt>("/api/assessments", "POST", { language, level }),
   attempt: (id: string) => request<Attempt>(`/api/assessments/${id}`),

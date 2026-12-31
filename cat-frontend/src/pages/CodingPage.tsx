@@ -1,6 +1,7 @@
 import Editor from "@monaco-editor/react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import CustomInput from "../components/CustomInput";
 import { useApp } from "../hooks/useApp";
 import { api, type Attempt, type Question, type RunResult, type SubmitResult } from "../services/api";
 import { load, save } from "../services/storage";
@@ -141,6 +142,7 @@ function Workspace({ level, language }: { level: number; language: Language }) {
               </pre>
             )}
           </div>
+          <CustomInput key={question.id} language={language} code={source} />
         </section>
       </div>
     </div>

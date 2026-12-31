@@ -118,3 +118,11 @@ def test_history_is_private():
     url = f"/api/history/{item['source']}/{item['id']}"
     assert me.get(url).json()["source_code"] == "MOCK_PASS"
     assert other.get(url).status_code == 404 and other.get("/api/history").json() == []
+
+
+def test_custom_run():
+    body = {"language": "Python", "code": "MOCK_PASS", "stdin": "5"}
+    assert TestClient(app).post("/api/custom-run", json=body).status_code == 401
+    me = register("c" + uuid4().hex[:8])
+    assert me.post("/api/custom-run", json=body).status_code == 200
+    assert me.post("/api/custom-run", json={**body, "stdin": "x" * 10001}).status_code == 422

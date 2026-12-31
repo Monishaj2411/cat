@@ -1,6 +1,7 @@
 import Editor from "@monaco-editor/react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import CustomInput from "../components/CustomInput";
 import { useApp } from "../hooks/useApp";
 import { api, type Question } from "../services/api";
 import { load, save } from "../services/storage";
@@ -63,6 +64,7 @@ function Solve({ id, language, draft }: { id: string; language: Language; draft:
             <button disabled={busy} onClick={() => edit(editor[language].starter)} className="rounded-lg bg-slate-700 px-4 py-2 disabled:opacity-50">Reset code</button>
           </div>
           <pre aria-live="polite" className="max-h-72 overflow-auto whitespace-pre-wrap rounded bg-black p-3 text-sm">{output}</pre>
+          <CustomInput language={language} code={code} />
         </section>
       </div>
     </div>
