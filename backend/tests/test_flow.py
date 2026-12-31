@@ -138,3 +138,13 @@ def test_coach():
     assert "b-vowels" in [q["id"] for q in data["suggestions"]]
     assert sum(m["count"] for m in data["mistakes"]) == 3
     assert me.get("/api/coach?language=Java").json()["submissions"] == 0
+
+
+def test_compare_languages():
+    me, other = register("m" + uuid4().hex[:8]), register("m" + uuid4().hex[:8])
+    for language in ("Python", "Java"):
+        me.post("/api/practice/submit", json={"question_id": "b-vowels", "language": language,
+                                              "code": f"MOCK_PASS {language}"})
+    item = me.get("/api/compare").json()[0]
+    assert item["solutions"] == {"Python": "MOCK_PASS Python", "Java": "MOCK_PASS Java"}
+    assert other.get("/api/compare").json() == []

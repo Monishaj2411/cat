@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { api, type HistoryItem } from "../services/api";
 
 export default function HistoryPage() {
@@ -22,7 +23,10 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Submission history</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Submission history</h1>
+        <Link className="btn" to="/compare">Compare languages</Link>
+      </div>
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {!items && !error && <p role="status">Loading…</p>}
       {items?.length === 0 && <p>No submissions yet. Solve a question to see it here.</p>}

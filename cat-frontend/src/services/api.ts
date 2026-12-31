@@ -66,6 +66,8 @@ export interface Coach {
   mistakes: { status: string; count: number }[];
 }
 
+export interface Comparison { id: string; title: string; solutions: Partial<Record<Language, string>> }
+
 const lang = (l: Language) => encodeURIComponent(l);
 type Work = { attempt_id: string; question_id: string; code: string };
 
@@ -88,6 +90,7 @@ export const api = {
   customRun: (work: { language: Language; code: string; stdin: string }) =>
     request<RunResult>("/api/custom-run", "POST", work),
   coach: (l: Language) => request<Coach>(`/api/coach?language=${lang(l)}`),
+  compare: () => request<Comparison[]>("/api/compare"),
   progress: (l: Language) => request<LevelProgress[]>(`/api/users/me/progress?language=${lang(l)}`),
   start: (language: Language, level: number) => request<Attempt>("/api/assessments", "POST", { language, level }),
   attempt: (id: string) => request<Attempt>(`/api/assessments/${id}`),
